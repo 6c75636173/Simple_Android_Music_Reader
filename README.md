@@ -1,80 +1,121 @@
-# LecteurMusique
+# Lecteur
 
-Un mini lecteur audio Android pour retrouver et écouter facilement les morceaux stockés sur son appareil.
+**Lecteur** est une application Android légère pour écouter les fichiers audio déjà présents sur votre appareil. Elle privilégie une expérience simple, rapide et locale : aucune bibliothèque en ligne, aucun compte et aucun abonnement ne sont nécessaires.
 
-## L'idée
+## Présentation
 
-Ce projet est du **vibes coding** : une petite application développée de manière exploratoire et itérative, en privilégiant une expérience simple, directe et agréable plutôt qu'un lecteur audio complexe. L'objectif est de rendre la lecture de musique plus simple et plus agréable sur les appareils Android.
+L’application explore votre stockage pour retrouver les morceaux visibles par Android, puis vous permet de les parcourir, de les organiser et de les écouter dans une interface disponible en thème clair ou sombre.
 
-Le projet est volontairement modeste et sert aussi de terrain d'expérimentation. Il peut évoluer au fil des essais et des retours ; il ne prétend pas remplacer une application musicale complète.
+Le projet reste volontairement compact. Il sert également de terrain d’expérimentation pour Kotlin, Jetpack Compose et Media3.
 
-## Fonctionnalités actuelles
+## Fonctionnalités
 
-- Affiche les fichiers audio locaux détectés dans le dossier `Music` de l'appareil.
-- Trie les morceaux par titre et affiche le nom de l'artiste lorsqu'il est disponible.
-- Permet de sélectionner un morceau dans la liste.
-- Fournit les commandes lecture/pause, morceau précédent et morceau suivant.
-- Permet de déplacer la tête de lecture avec une barre de progression et affiche le temps écoulé et la durée.
-- Propose les modes lecture aléatoire, répétition de la file et répétition du morceau.
-- Continue la lecture en arrière-plan grâce à un service de session multimédia.
-- Adapte sa palette au thème clair ou sombre du système.
+- Lecture des fichiers audio locaux accessibles depuis Android.
+- Recherche par titre ou par artiste.
+- Classement par titre, artiste, date d’ajout ou durée.
+- Navigation par titres, artistes, albums, dossiers, favoris, playlists ou écoute récente.
+- Création et gestion de playlists locales.
+- Ajout de morceaux à une file de lecture ou lancement d’un titre juste après le morceau en cours.
+- Lecture aléatoire, répétition de la file et répétition d’un seul titre.
+- Gestion de la file : changement d’ordre et fermeture directe depuis l’application.
+- Favoris synchronisés avec la notification et l’écran verrouillé.
+- Modification locale du titre et de l’artiste, sans modification du fichier audio.
+- Affichage des paroles intégrées lorsque celles-ci sont disponibles dans le fichier.
+- Affichage des pochettes intégrées ou proposées par Android.
+- Minuteur d’arrêt configurable.
+- Égaliseur sur les basses et les aigus, normalisation du volume, fondu enchaîné et lecture sans interruption.
+- Reprise de la lecture au même endroit.
+- Lecture en arrière-plan avec notification multimédia.
+- Widget Android permettant de revenir au morceau précédent, de mettre en pause ou de lancer le morceau suivant.
+- Choix du thème clair, sombre ou automatique.
+- Détection des dossiers personnalisés, rescan de la bibliothèque et masquage des doublons.
 
 ## Prérequis
 
-- Android Studio avec le SDK Android **API 35** installé.
+- Android Studio avec le SDK Android **API 35**.
 - JDK **17**.
-- Un appareil ou un émulateur Android **8.0 (API 26) ou ultérieur**.
-- Des fichiers audio locaux dans le dossier `Music` de l'appareil.
+- Android **8.0 (API 26)** ou supérieur.
+- Des fichiers audio visibles par MediaStore sur votre appareil.
 
-## Compiler et obtenir l'APK
+## Compiler l’application
 
-La compilation se fait avec Android Studio :
+1. Ouvrez Android Studio.
+2. Ouvrez le dossier `LecteurMusique`.
+3. Attendez la synchronisation Gradle. Android Studio vous proposera d’installer les composants SDK nécessaires le cas échéant.
+4. Dans le menu, choisissez **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+5. Attendez la fin de la compilation.
+6. Cliquez sur **locate** dans la notification pour ouvrir le dossier contenant l’APK.
 
-1. Ouvrir le dossier `LecteurMusique` dans Android Studio.
-2. Laisser Android Studio synchroniser le projet et installer les composants du SDK manquants si nécessaire.
-3. Dans le menu, choisir **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-4. Attendre la fin de la compilation, puis cliquer sur **locate** dans la notification de succès pour ouvrir le dossier de sortie.
+L’APK de débogage est généré ici :
 
-L'APK de débogage généré se trouve dans `LecteurMusique\app\build\outputs\apk\debug\app-debug.apk`. Il peut être copié sur un appareil Android pour installer l'application.
+```text
+LecteurMusique/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Vous pouvez ensuite copier cet APK sur votre appareil Android pour l’installer.
+
+## Première utilisation
+
+Au lancement, autorisez l’application à accéder aux fichiers audio :
+
+- Sur Android 13 ou supérieur : autorisation d’accès aux fichiers audio.
+- Sur Android 13 ou supérieur : autorisation d’affichage des notifications pour la lecture en arrière-plan.
+- Sur Android 12 ou inférieur : autorisation de lecture du stockage.
+
+La bibliothèque est analysée automatiquement. Vous pouvez également ajouter vos propres dossiers depuis les réglages.
 
 ## Utilisation
 
-La liste des morceaux apparaît sous les commandes du lecteur. Touchez un titre pour démarrer sa lecture. Utilisez les boutons pour mettre en pause, passer au morceau précédent ou suivant, activer la lecture aléatoire ou faire défiler les modes de répétition.
-
-L'application demande l'autorisation Android de lire les fichiers audio. Sur Android 13 et ultérieur, elle demande également l'autorisation de notification afin que la lecture multimédia puisse être accompagnée de sa notification.
+- Touchez un morceau pour le lire.
+- Utilisez les boutons précédent, lecture/pause et suivant pour contrôler la lecture.
+- Touchez le cœur pour ajouter ou retirer un titre des favoris.
+- Utilisez les onglets pour parcourir vos titres par catégorie.
+- Ouvrez le menu d’un titre pour le lire ensuite, l’ajouter à la file, modifier ses informations ou l’ajouter à une playlist.
+- Ouvrez la file de lecture pour réorganiser les morceaux.
+- Activez le minuteur d’arrêt pour mettre la lecture en pause après une durée choisie.
+- Consultez les réglages pour ajuster l’égaliseur, le fondu, la lecture continue, le thème ou les dossiers analysés.
 
 ## Périmètre et limites
 
-- La bibliothèque est constituée de fichiers audio locaux repérés dans `Music` ; l'application ne fournit ni catalogue en ligne ni streaming.
-- Les fichiers doivent être visibles par le lecteur multimédia Android (MediaStore).
-- Il n'y a pas encore de recherche, de gestion de playlists, d'égaliseur ou d'affichage de pochettes.
-- L'interface et les fonctionnalités peuvent changer : ce projet reste une expérimentation de petite taille.
+- L’application lit uniquement des fichiers locaux visibles par MediaStore.
+- Elle ne propose ni catalogue en ligne, ni streaming, ni synchronisation cloud.
+- L’analyse est limitée aux dossiers configurés, avec notamment `Music` sur le stockage interne et la carte SD selon les volumes disponibles.
+- Les informations modifiées dans l’application sont enregistrées localement ; elles ne modifient pas les métadonnées du fichier.
+- Certaines fonctions peuvent dépendre des capacités audio de l’appareil.
+- La pochette et les paroles ne sont disponibles que si Android ou le fichier les fournit.
 
 ## Technologies
 
-- Kotlin et Jetpack Compose
+- Kotlin
+- Jetpack Compose
 - Material 3
-- AndroidX Media3 et ExoPlayer
-- Gradle avec le plugin Android Gradle 8.7.3
+- AndroidX Media3
+- ExoPlayer
+- Gradle
+- Android Gradle Plugin 8.7.3
 
 ## Structure du projet
 
 ```text
 LecteurMusique/
 ├── app/
-│   ├── build.gradle.kts
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       └── java/com/lucas/musique/
-│           ├── MainActivity.kt
-│           └── PlaybackService.kt
+│       ├── java/com/lucas/musique/
+│       │   ├── MainActivity.kt
+│       │   ├── PlaybackService.kt
+│       │   ├── Utils.kt
+│       │   └── Widget.kt
+│       └── res/
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
 
-- `MainActivity.kt` gère l'interface, les autorisations et le chargement de la bibliothèque locale.
-- `PlaybackService.kt` gère le lecteur et la session multimédia en arrière-plan.
+- `MainActivity.kt` contient l’interface, les onglets, les dialogues, les autorisations et le chargement de la bibliothèque.
+- `PlaybackService.kt` gère la lecture, la session multimédia, les effets audio, le minuteur et la notification.
+- `Utils.kt` contient les utilitaires pour les dossiers, les pochettes, les paroles, les playlists, les favoris et les statistiques.
+- `Widget.kt` fournit le widget de l’écran d’accueil.
 
 ## Licence
 
-Consultez le fichier [LICENSE](LICENSE).
+Ce projet est distribué sous licence MIT. Consultez le fichier [LICENSE](LICENSE) pour obtenir le texte complet.
